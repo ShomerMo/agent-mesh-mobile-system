@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <style id="theme-vars">
+:root {
+  --mesh-color-bg: #f5f6fa;
+  --mesh-color-surface: #ffffff;
+  --mesh-color-surface-soft: #f8f9fd;
+  --mesh-color-primary: #7c8fff;
+  --mesh-color-primary-soft: #e8ecff;
+  --mesh-color-primary-strong: #5b6ef1;
+  --mesh-color-text: #171a22;
+  --mesh-color-text-2: #5f6677;
+  --mesh-color-text-3: #8d93a3;
+  --mesh-color-line: #e9edf5;
+  --mesh-color-line-strong: #d7deea;
+  --mesh-color-success: #29b67a;
+  --mesh-color-warning: #ffb648;
+  --mesh-color-error: #ff6f78;
+  --mesh-color-info: #6d86ff;
+  --mesh-background: var(--mesh-color-bg);
+  --mesh-foreground: var(--mesh-color-text);
+  --mesh-card: var(--mesh-color-surface);
+  --mesh-card-foreground: var(--mesh-color-text);
+  --mesh-popover: var(--mesh-color-surface);
+  --mesh-popover-foreground: var(--mesh-color-text);
+  --mesh-primary: var(--mesh-color-primary);
+  --mesh-primary-foreground: #ffffff;
+  --mesh-muted: var(--mesh-color-surface-soft);
+  --mesh-muted-foreground: var(--mesh-color-text-3);
+  --mesh-destructive: var(--mesh-color-error);
+  --mesh-destructive-foreground: #ffffff;
+  --mesh-border: var(--mesh-color-line);
+  --mesh-input: var(--mesh-color-line);
+  --mesh-ring: var(--mesh-color-primary);
+  --mesh-radius-sm: 4px;
+  --mesh-radius-md: 10px;
+  --mesh-radius-lg: 16px;
+  --mesh-radius-full: 9999px;
+  --mesh-radius-small: var(--mesh-radius-sm);
+  --mesh-radius-medium: var(--mesh-radius-md);
+  --mesh-shadow-card: 0 10px 24px rgba(17, 24, 39, 0.04);
+  --mesh-shadow-floating: 0 24px 60px rgba(17, 24, 39, 0.1);
+  --mesh-font-title: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mesh-font-body: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.dark {
+  --mesh-color-bg: #111420;
+  --mesh-color-surface: #171c2b;
+  --mesh-color-surface-soft: #1d2334;
+  --mesh-color-primary: #8ea0ff;
+  --mesh-color-primary-soft: rgba(142, 160, 255, 0.18);
+  --mesh-color-primary-strong: #a7b3ff;
+  --mesh-color-text: #eff2fb;
+  --mesh-color-text-2: #c6cee2;
+  --mesh-color-text-3: #9ca6c1;
+  --mesh-color-line: rgba(255, 255, 255, 0.08);
+  --mesh-color-line-strong: rgba(255, 255, 255, 0.14);
+  --mesh-background: var(--mesh-color-bg);
+  --mesh-foreground: var(--mesh-color-text);
+  --mesh-card: var(--mesh-color-surface);
+  --mesh-card-foreground: var(--mesh-color-text);
+  --mesh-popover: var(--mesh-color-surface);
+  --mesh-popover-foreground: var(--mesh-color-text);
+  --mesh-primary: var(--mesh-color-primary);
+  --mesh-primary-foreground: #111420;
+  --mesh-muted: var(--mesh-color-surface-soft);
+  --mesh-muted-foreground: var(--mesh-color-text-3);
+  --mesh-destructive: var(--mesh-color-error);
+  --mesh-destructive-foreground: #111420;
+  --mesh-border: var(--mesh-color-line);
+  --mesh-input: var(--mesh-color-line);
+  --mesh-ring: var(--mesh-color-primary);
+}
+
+body {
+  font-family: var(--mesh-font-body);
+  background: var(--mesh-color-bg);
+  color: var(--mesh-color-text);
+}
+
+.mesh-h1 {
+  font-family: var(--mesh-font-title);
+  font-size: 32px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mesh-h2 {
+  font-family: var(--mesh-font-title);
+  font-size: 24px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mesh-h3 {
+  font-family: var(--mesh-font-title);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.mesh-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mesh-color-text-2);
+}
+
+.mesh-caption {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mesh-color-text-3);
+}
+
+.mesh-card {
+  background: var(--mesh-color-surface);
+  border: 1px solid var(--mesh-color-line);
+  border-radius: var(--mesh-radius-lg);
+  box-shadow: var(--mesh-shadow-card);
+}
+
+.mesh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--mesh-radius-full);
+  background: var(--mesh-color-surface-soft);
+  border: 1px solid var(--mesh-color-line);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--mesh-background);
+    --color-foreground: var(--mesh-foreground);
+    --color-card: var(--mesh-card);
+    --color-card-foreground: var(--mesh-card-foreground);
+    --color-popover: var(--mesh-popover);
+    --color-popover-foreground: var(--mesh-popover-foreground);
+    --color-primary: var(--mesh-primary);
+    --color-primary-foreground: var(--mesh-primary-foreground);
+    --color-muted: var(--mesh-muted);
+    --color-muted-foreground: var(--mesh-muted-foreground);
+    --color-destructive: var(--mesh-destructive);
+    --color-destructive-foreground: var(--mesh-destructive-foreground);
+    --color-border: var(--mesh-border);
+    --color-input: var(--mesh-input);
+    --color-ring: var(--mesh-ring);
+    --radius-sm: var(--mesh-radius-small);
+    --radius-md: var(--mesh-radius-medium);
+  }
+  @layer base {
+    body { background: var(--mesh-background); color: var(--mesh-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+        <div class="page-shell">
+            <header class="top-nav">
+                <div class="brand-block">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" class="h-7 w-7">
+                            <path d="M14 3 24.5 8.8v10.4L14 25 3.5 19.2V8.8L14 3Z" fill="var(--mesh-color-primary-soft)"></path>
+                            <path d="M14 6.7 20.8 10.4v7.2L14 21.3l-6.8-3.7v-7.2L14 6.7Z" fill="var(--mesh-color-primary)"></path>
+                            <path d="M14 9.2 18 11.4v4.2L14 17.8l-4-2.2v-4.2L14 9.2Z" fill="var(--mesh-color-surface)"></path>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="brand-cn truncate">火山引擎</p>
+                        <p class="brand-product truncate">Agent Mesh</p>
+                    </div>
+                </div>
+                <div class="nav-mini">
+                    <a href="#product" class="nav-chip">产品能力</a>
+                    <a href="#hero" class="nav-chip nav-chip-active">Agent Mesh</a>
+                </div>
+                <a href="#footer" class="top-cta">立即咨询</a>
+            </header>
+
+            <section class="hero-section" id="hero">
+                <h1 class="mesh-h1 hero-title" style="text-wrap: balance; word-break: keep-all; overflow-wrap: break-word;">
+                    让专业 AI 能力，<br>直接产出业务结果
+                </h1>
+                <p class="hero-subtitle">
+                    你的超级 AI 生产力场，连接无限生态，引爆业务增长
+                </p>
+                <p class="hero-note">
+                    一站式接入 AI 服务、行业工作流与业务工具，让复杂协同以轻量体验完成落地。
+                </p>
+            </section>
+
+            <section class="matrix-grid" aria-label="能力矩阵">
+                <article class="surface-card matrix-card">
+                    <div>
+                        <h2 class="matrix-title">持续使用</h2>
+                        <p class="matrix-desc">将意图解析、任务编排与结果分发串成可复用的业务入口。</p>
+                    </div>
+                    <div class="illus-chips" aria-hidden="true">
+                        <span class="soft-pill">QnA 能力</span>
+                        <span class="soft-pill">业务协同</span>
+                        <span class="soft-pill soft-pill-large">工作流</span>
+                    </div>
+                </article>
+
+                <article class="surface-card matrix-card matrix-card-large">
+                    <div>
+                        <h2 class="matrix-title">秒级决策</h2>
+                        <p class="matrix-desc">通过策略引擎、规则链路与模型路由，把复杂流程压缩为直观配置。</p>
+                    </div>
+                    <div class="illus-window-stack" aria-hidden="true">
+                        <div class="window-layer layer-back"></div>
+                        <div class="window-layer layer-mid"></div>
+                        <div class="window-layer layer-front">
+                            <span class="window-tab"></span>
+                            <span class="window-tab window-tab-wide"></span>
+                            <div class="window-line"></div>
+                            <div class="window-line window-line-short"></div>
+                            <div class="window-action">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="surface-card matrix-card matrix-card-tall">
+                    <div>
+                        <h2 class="matrix-title">协同办公</h2>
+                        <p class="matrix-desc">在对话、审批、执行节点之间建立低门槛的连接关系。</p>
+                    </div>
+                    <div class="illus-network" aria-hidden="true">
+                        <span class="orb orb-a">A</span>
+                        <span class="orb orb-b">策</span>
+                        <span class="orb orb-c">工</span>
+                        <span class="orb orb-d">运</span>
+                        <svg viewBox="0 0 180 120" class="network-svg">
+                            <path d="M22 80C48 56 55 55 82 70C103 82 111 42 151 33" fill="none" stroke="var(--mesh-color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 6"></path>
+                            <path d="M28 26C60 29 67 61 96 58C124 56 125 93 158 88" fill="none" stroke="var(--mesh-color-surface)" stroke-width="1.8" stroke-linecap="round" opacity="0.95"></path>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="surface-card matrix-card">
+                    <div>
+                        <h2 class="matrix-title">卖家服务</h2>
+                        <p class="matrix-desc">把客服、知识问答与业务动作收敛到统一工作台里。</p>
+                    </div>
+                    <div class="illus-bars" aria-hidden="true">
+                        <div class="mini-pane">
+                            <span class="mini-row mini-row-1"></span>
+                            <span class="mini-row mini-row-2"></span>
+                            <span class="mini-row mini-row-3"></span>
+                        </div>
+                        <svg viewBox="0 0 118 68" class="bars-svg">
+                            <rect x="63" y="17" width="10" height="32" rx="4" fill="var(--mesh-color-primary-soft)"></rect>
+                            <rect x="79" y="5" width="10" height="44" rx="4" fill="var(--mesh-color-primary)"></rect>
+                            <rect x="95" y="25" width="10" height="24" rx="4" fill="var(--mesh-color-line-strong)"></rect>
+                        </svg>
+                    </div>
+                </article>
+            </section>
+
+            <section class="section-heading" id="product">
+                <h2 class="mesh-h2 section-title">核心产品能力</h2>
+                <p class="section-desc">从生态接入到协同执行，Agent Mesh 用完整产品矩阵承接企业级 AI 场景。</p>
+            </section>
+
+            <section class="product-grid" aria-label="核心产品能力列表">
+                <article class="surface-card product-card">
+                    <div class="product-head">
+                        <span class="product-badge">T1 生态市场</span>
+                        <h3 class="product-title">行业级数据与专属 Agent 市场</h3>
+                        <p class="product-desc">聚合行业知识、模板与能力资产，让团队按场景快速拼装并复用智能应用。</p>
+                    </div>
+                    <div class="product-visual product-visual-ecosystem" aria-hidden="true">
+                        <div class="ecosystem-core">G</div>
+                        <span class="ecosystem-node node-a">问</span>
+                        <span class="ecosystem-node node-b">图</span>
+                        <span class="ecosystem-node node-c">表</span>
+                        <span class="ecosystem-node node-d">协</span>
+                        <span class="ecosystem-node node-e">库</span>
+                    </div>
+                </article>
+
+                <article class="surface-card product-card">
+                    <div class="product-head">
+                        <span class="product-badge">T2 ArcFlow</span>
+                        <h3 class="product-title">专业版专属 AI 工作空间</h3>
+                        <p class="product-desc">提供模板、数据协同与任务看板，让团队以统一界面管理项目、角色与知识库。</p>
+                    </div>
+                    <div class="product-visual product-visual-workspace" aria-hidden="true">
+                        <div class="workspace-panel">
+                            <div class="workspace-nav">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="workspace-body">
+                                <div class="workspace-list">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="workspace-card">
+                                    <div class="workspace-avatar"></div>
+                                    <div>
+                                        <p>ArcFlow</p>
+                                        <span>知识与流程协同空间</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="surface-card product-card">
+                    <div class="product-head">
+                        <span class="product-badge">T3 Agent Plan</span>
+                        <h3 class="product-title">方舟编程模型订阅</h3>
+                        <p class="product-desc">围绕模型能力和调用额度构建稳定套餐，为企业提供清晰、可持续的使用成本结构。</p>
+                    </div>
+                    <div class="product-visual product-visual-pricing" aria-hidden="true">
+                        <div class="pricing-card">
+                            <p class="pricing-name">Coding Plan Lite</p>
+                            <strong>40</strong>
+                            <span>每月席位</span>
+                        </div>
+                        <div class="pricing-card pricing-card-active">
+                            <p class="pricing-name">Coding Plan Pro</p>
+                            <strong>200</strong>
+                            <span>高级协同</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="surface-card product-card">
+                    <div class="product-head">
+                        <span class="product-badge">T4 Agent 工作台</span>
+                        <h3 class="product-title">端到端作业流程 Agent 工作台</h3>
+                        <p class="product-desc">集中展示运行状态、任务节点与交付结果，帮助团队在一个界面中追踪执行进展。</p>
+                    </div>
+                    <div class="product-visual product-visual-console" aria-hidden="true">
+                        <div class="console-panel">
+                            <div class="console-head">
+                                <span class="console-dot"></span>
+                                <span class="console-title">Agent 工作台</span>
+                            </div>
+                            <div class="console-content">
+                                <div class="console-side">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="console-main">
+                                    <div class="console-strip"></div>
+                                    <div class="console-grid">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="section-heading">
+                <h2 class="mesh-h2 section-title">如何使用 Agent Mesh</h2>
+                <p class="section-desc">从启用、探索到运行与交付，按照统一节奏完成业务场景搭建与发布。</p>
+            </section>
+
+            <section class="steps-grid" aria-label="使用步骤">
+                <article class="surface-card step-intro">
+                    <h3 class="step-title">开始应用</h3>
+                    <p class="step-desc">智享场景、协同编排、Agent 执行与数据回流能力，帮助团队快速搭建业务生产力入口。</p>
+                    <div class="step-intro-visual" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="surface-card step-card">
+                    <span class="step-number">01</span>
+                    <h3 class="step-card-title">开通空间</h3>
+                    <p class="step-card-desc">创建专属 AI 工作空间，完成团队成员与知识资产初始化。</p>
+                </article>
+
+                <article class="surface-card step-card">
+                    <span class="step-number">02</span>
+                    <h3 class="step-card-title">探索能力</h3>
+                    <p class="step-card-desc">按业务问题选择 Agent、模板和连接器，预览可落地的方案。</p>
+                </article>
+
+                <article class="surface-card step-card">
+                    <span class="step-number">03</span>
+                    <h3 class="step-card-title">能力开通</h3>
+                    <p class="step-card-desc">将模型、工作流与角色权限组合成可发布的业务能力单元。</p>
+                </article>
+
+                <article class="surface-card step-card">
+                    <span class="step-number">04</span>
+                    <h3 class="step-card-title">任务执行</h3>
+                    <p class="step-card-desc">上线应用后，在 Agent 工作台中持续跟踪运行状态与交付结果。</p>
+                </article>
+            </section>
+        </div>
+
+        <section class="value-section" aria-label="能力卖点">
+            <div class="value-grid">
+                <article class="value-item">
+                    <i data-lucide="phone-call" class="value-icon"></i>
+                    <h3 class="value-title">全天服务</h3>
+                    <p class="value-text">7×24 小时企业响应</p>
+                </article>
+                <article class="value-item">
+                    <i data-lucide="headphones" class="value-icon"></i>
+                    <h3 class="value-title">顾问陪跑</h3>
+                    <p class="value-text">从接入到交付全程协同</p>
+                </article>
+                <article class="value-item">
+                    <i data-lucide="wrench" class="value-icon"></i>
+                    <h3 class="value-title">能力协作</h3>
+                    <p class="value-text">灵活串联模型与工具能力</p>
+                </article>
+                <article class="value-item">
+                    <i data-lucide="shield-check" class="value-icon"></i>
+                    <h3 class="value-title">交付保障</h3>
+                    <p class="value-text">平台、合规与运维双重保障</p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="site-footer" id="footer">
+            <div class="footer-shell">
+                <div class="footer-brand">
+                    <div class="brand-block footer-brand-block">
+                        <div class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 28 28" class="h-7 w-7">
+                                <path d="M14 3 24.5 8.8v10.4L14 25 3.5 19.2V8.8L14 3Z" fill="var(--mesh-color-primary-soft)"></path>
+                                <path d="M14 6.7 20.8 10.4v7.2L14 21.3l-6.8-3.7v-7.2L14 6.7Z" fill="var(--mesh-color-primary)"></path>
+                                <path d="M14 9.2 18 11.4v4.2L14 17.8l-4-2.2v-4.2L14 9.2Z" fill="var(--mesh-color-surface)"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="brand-cn">火山引擎</p>
+                            <p class="brand-product">Agent Mesh</p>
+                        </div>
+                    </div>
+                    <p class="footer-summary">企业级 AI Agent 产品官网移动端复刻页，保留浅灰蓝科技质感与分层卡片节奏。</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h3>产品</h3>
+                        <a href="#hero">产品介绍</a>
+                        <a href="#product">产品能力</a>
+                        <a href="#footer">价格与方案</a>
+                    </div>
+                    <div class="footer-col">
+                        <h3>解决方案</h3>
+                        <a href="#product">业务增长</a>
+                        <a href="#product">专属空间</a>
+                        <a href="#product">行业数据</a>
+                    </div>
+                    <div class="footer-col">
+                        <h3>支持</h3>
+                        <a href="#footer">开发文档</a>
+                        <a href="#footer">服务条款</a>
+                        <a href="#footer">隐私政策</a>
+                    </div>
+                    <div class="footer-col footer-contact">
+                        <h3>联系方式</h3>
+                        <p>service@volcengine.com</p>
+                        <p>400-850-0030</p>
+                        <p>北京市海淀区知春路甲 48 号</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="qr-group" aria-label="二维码">
+                        <div class="qr-item">
+                            <div class="qr-code" aria-hidden="true">
+                                <svg viewBox="0 0 64 64">
+                                    <rect width="64" height="64" rx="10" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="8" y="8" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="12" y="12" width="8" height="8" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="40" y="8" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="44" y="12" width="8" height="8" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="8" y="40" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="12" y="44" width="8" height="8" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="30" y="30" width="6" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="38" y="30" width="6" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="30" y="38" width="6" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="46" y="38" width="6" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="38" y="46" width="14" height="6" fill="var(--mesh-color-text)"></rect>
+                                </svg>
+                            </div>
+                            <span>公众号</span>
+                        </div>
+                        <div class="qr-item">
+                            <div class="qr-code" aria-hidden="true">
+                                <svg viewBox="0 0 64 64">
+                                    <rect width="64" height="64" rx="10" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="8" y="8" width="16" height="16" fill="var(--mesh-color-primary)"></rect>
+                                    <rect x="40" y="8" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="8" y="40" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="28" y="28" width="8" height="8" fill="var(--mesh-color-primary)"></rect>
+                                    <rect x="38" y="28" width="6" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="28" y="40" width="16" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="48" y="40" width="8" height="8" fill="var(--mesh-color-primary)"></rect>
+                                </svg>
+                            </div>
+                            <span>社群</span>
+                        </div>
+                        <div class="qr-item">
+                            <div class="qr-code" aria-hidden="true">
+                                <svg viewBox="0 0 64 64">
+                                    <rect width="64" height="64" rx="10" fill="var(--mesh-color-surface)"></rect>
+                                    <rect x="8" y="8" width="16" height="16" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="40" y="8" width="16" height="16" fill="var(--mesh-color-primary)"></rect>
+                                    <rect x="8" y="40" width="16" height="16" fill="var(--mesh-color-primary)"></rect>
+                                    <rect x="28" y="18" width="8" height="8" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="28" y="30" width="18" height="6" fill="var(--mesh-color-text)"></rect>
+                                    <rect x="30" y="42" width="24" height="6" fill="var(--mesh-color-text)"></rect>
+                                </svg>
+                            </div>
+                            <span>视频号</span>
+                        </div>
+                    </div>
+                    <div class="record-block">
+                        <p>© 2024 北京火山引擎科技有限公司 版权所有</p>
+                        <p>京 ICP 备 20018819 号-1 · 京公网安备 11010802040740 号</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <style>
+      .page-shell {
+        width: min(100%, 393px);
+        margin: 0 auto;
+        padding: 12px 14px 0;
+      }
+      .surface-card {
+        border: 1px solid var(--mesh-color-line);
+        border-radius: var(--mesh-radius-lg);
+        background: var(--mesh-color-surface);
+        box-shadow: var(--mesh-shadow-card);
+      }
+      .top-nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--mesh-color-line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: blur(10px);
+      }
+      .brand-block {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+      }
+      .brand-cn {
+        font-size: 11px;
+        line-height: 1.2;
+        color: var(--mesh-color-text-3);
+      }
+      .brand-product {
+        font-size: 13px;
+        line-height: 1.25;
+        font-weight: 600;
+        color: var(--mesh-color-primary-strong);
+      }
+      .nav-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .nav-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 14px;
+        color: var(--mesh-color-text-3);
+        font-size: 12px;
+        font-weight: 500;
+        background: transparent;
+        border: 1px solid transparent;
+        transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+      }
+      .nav-chip-active {
+        background: var(--mesh-color-primary-soft);
+        border-color: var(--mesh-color-line);
+        color: var(--mesh-color-primary-strong);
+      }
+      .top-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 12px;
+        background: var(--mesh-color-text);
+        color: var(--mesh-color-surface);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: transform 180ms ease, opacity 180ms ease;
+      }
+      .hero-section {
+        padding: 38px 10px 28px;
+        text-align: center;
+      }
+      .hero-title {
+        color: var(--mesh-color-text);
+        font-size: 30px;
+        line-height: 1.18;
+        margin: 0;
+      }
+      .hero-subtitle {
+        margin-top: 16px;
+        font-size: 16px;
+        line-height: 1.6;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .hero-note {
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--mesh-color-text-3);
+      }
+      .matrix-grid,
+      .product-grid,
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .matrix-card,
+      .product-card,
+      .step-card,
+      .step-intro {
+        padding: 14px;
+        overflow: hidden;
+        position: relative;
+      }
+      .matrix-card {
+        min-height: 158px;
+      }
+      .matrix-card-large {
+        grid-row: span 2;
+        min-height: 330px;
+        background: linear-gradient(180deg, var(--mesh-color-primary-soft) 0%, var(--mesh-color-surface) 100%);
+      }
+      .matrix-card-tall {
+        min-height: 158px;
+        background: linear-gradient(180deg, var(--mesh-color-primary-soft) 0%, #dfe6ff 52%, var(--mesh-color-surface) 100%);
+      }
+      .matrix-title {
+        font-size: 15px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .matrix-desc {
+        margin-top: 6px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--mesh-color-text-3);
+      }
+      .illus-chips {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 8px;
+        align-items: center;
+      }
+      .soft-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        padding: 0 12px;
+        background: var(--mesh-color-surface);
+        border: 1px solid var(--mesh-color-line);
+        border-radius: 999px;
+        font-size: 11px;
+        color: var(--mesh-color-text-2);
+        box-shadow: var(--mesh-shadow-card);
+        white-space: nowrap;
+      }
+      .soft-pill-large {
+        width: 62px;
+        color: var(--mesh-color-primary-strong);
+      }
+      .illus-window-stack {
+        position: relative;
+        height: 182px;
+        margin-top: 18px;
+      }
+      .window-layer {
+        position: absolute;
+        left: 20px;
+        right: 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--mesh-color-line);
+        box-shadow: var(--mesh-shadow-card);
+      }
+      .layer-back {
+        top: 20px;
+        height: 86px;
+        opacity: 0.65;
+      }
+      .layer-mid {
+        top: 34px;
+        height: 90px;
+        opacity: 0.82;
+      }
+      .layer-front {
+        top: 48px;
+        height: 104px;
+        padding: 12px;
+      }
+      .window-tab,
+      .window-tab-wide {
+        display: inline-flex;
+        width: 34px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--mesh-color-primary-soft);
+        margin-right: 6px;
+      }
+      .window-tab-wide {
+        width: 62px;
+      }
+      .window-line {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--mesh-color-line);
+        margin-top: 14px;
+      }
+      .window-line-short {
+        width: 72%;
+        background: var(--mesh-color-primary-soft);
+      }
+      .window-action {
+        display: flex;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .window-action span {
+        width: 32px;
+        height: 24px;
+        border-radius: 9px;
+        background: var(--mesh-color-surface-soft);
+        border: 1px solid var(--mesh-color-line);
+      }
+      .illus-network {
+        position: relative;
+        height: 112px;
+        margin-top: 18px;
+      }
+      .network-svg {
+        width: 100%;
+        height: 100%;
+      }
+      .orb {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--mesh-color-surface);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        color: var(--mesh-color-primary-strong);
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: var(--mesh-shadow-card);
+      }
+      .orb-a { left: 8px; top: 54px; }
+      .orb-b { left: 48px; top: 20px; }
+      .orb-c { right: 58px; top: 58px; }
+      .orb-d { right: 10px; top: 12px; }
+      .illus-bars {
+        position: relative;
+        margin-top: 18px;
+        height: 92px;
+      }
+      .mini-pane {
+        width: 70px;
+        padding: 10px 8px;
+        border-radius: 12px;
+        border: 1px solid var(--mesh-color-line);
+        background: var(--mesh-color-surface-soft);
+      }
+      .mini-row {
+        display: block;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--mesh-color-line-strong);
+        margin-bottom: 8px;
+      }
+      .mini-row-1 { width: 78%; }
+      .mini-row-2 { width: 60%; }
+      .mini-row-3 { width: 86%; margin-bottom: 0; background: var(--mesh-color-primary-soft); }
+      .bars-svg {
+        position: absolute;
+        right: 4px;
+        bottom: 0;
+        width: 118px;
+        height: 68px;
+        opacity: 0.9;
+      }
+      .section-heading {
+        padding: 40px 8px 18px;
+        text-align: center;
+      }
+      .section-title {
+        margin: 0;
+        color: var(--mesh-color-text);
+        font-size: 28px;
+      }
+      .section-desc {
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--mesh-color-text-3);
+      }
+      .product-card {
+        min-height: 258px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .product-head {
+        min-width: 0;
+      }
+      .product-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 24px;
+        padding: 0 10px;
+        border-radius: 10px;
+        background: var(--mesh-color-surface-soft);
+        border: 1px solid var(--mesh-color-line);
+        color: var(--mesh-color-text-2);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .product-title {
+        margin-top: 10px;
+        font-size: 16px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .product-desc {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mesh-color-text-3);
+      }
+      .product-visual {
+        margin-top: 18px;
+        height: 108px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .product-visual-ecosystem {
+        border-radius: 14px;
+        background: linear-gradient(180deg, var(--mesh-color-surface-soft) 0%, rgba(124, 143, 255, 0.12) 100%);
+      }
+      .ecosystem-core {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var(--mesh-color-surface);
+        border: 1px solid var(--mesh-color-line);
+        color: var(--mesh-color-primary-strong);
+        font-size: 22px;
+        font-weight: 700;
+        box-shadow: var(--mesh-shadow-card);
+      }
+      .ecosystem-node {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--mesh-color-surface);
+        border: 1px solid var(--mesh-color-line);
+        color: var(--mesh-color-primary-strong);
+        font-size: 11px;
+        box-shadow: var(--mesh-shadow-card);
+      }
+      .node-a { left: 14px; top: 22px; }
+      .node-b { left: 42px; bottom: 12px; }
+      .node-c { right: 20px; top: 18px; }
+      .node-d { right: 12px; bottom: 18px; }
+      .node-e { left: 50%; top: 4px; transform: translateX(-50%); }
+      .workspace-panel,
+      .console-panel {
+        width: 100%;
+        border: 1px solid var(--mesh-color-line);
+        border-radius: 14px;
+        background: var(--mesh-color-surface);
+        overflow: hidden;
+      }
+      .workspace-nav,
+      .console-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 10px;
+        background: var(--mesh-color-surface-soft);
+        border-bottom: 1px solid var(--mesh-color-line);
+      }
+      .workspace-nav span,
+      .console-dot {
+        display: inline-flex;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--mesh-color-primary-soft);
+      }
+      .workspace-nav span:nth-child(2),
+      .workspace-nav span:nth-child(3),
+      .workspace-nav span:nth-child(4) {
+        width: 34px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--mesh-color-line);
+      }
+      .workspace-body {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+      .workspace-list span {
+        display: block;
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--mesh-color-line);
+        margin-bottom: 10px;
+      }
+      .workspace-list span:last-child {
+        margin-bottom: 0;
+        width: 68%;
+      }
+      .workspace-card {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--mesh-color-line);
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(124, 143, 255, 0.08) 0%, var(--mesh-color-surface) 100%);
+      }
+      .workspace-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--mesh-color-primary) 0%, var(--mesh-color-primary-strong) 100%);
+      }
+      .workspace-card p,
+      .console-title {
+        font-size: 12px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .workspace-card span {
+        display: block;
+        margin-top: 3px;
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--mesh-color-text-3);
+      }
+      .product-visual-pricing {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        align-items: end;
+      }
+      .pricing-card {
+        padding: 12px 10px;
+        border-radius: 14px 14px 10px 10px;
+        border: 1px solid var(--mesh-color-line);
+        background: var(--mesh-color-surface-soft);
+      }
+      .pricing-card-active {
+        background: linear-gradient(180deg, rgba(124, 143, 255, 0.18) 0%, var(--mesh-color-surface) 100%);
+      }
+      .pricing-name {
+        font-size: 11px;
+        line-height: 1.4;
+        color: var(--mesh-color-primary-strong);
+      }
+      .pricing-card strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+        line-height: 1;
+        color: var(--mesh-color-text);
+      }
+      .pricing-card span {
+        display: block;
+        margin-top: 6px;
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--mesh-color-text-3);
+      }
+      .console-content {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+      .console-side span {
+        display: block;
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--mesh-color-line);
+        margin-bottom: 8px;
+      }
+      .console-main {
+        min-width: 0;
+      }
+      .console-strip {
+        height: 12px;
+        border-radius: 999px;
+        background: var(--mesh-color-primary-soft);
+        margin-bottom: 10px;
+      }
+      .console-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .console-grid span {
+        display: block;
+        height: 28px;
+        border-radius: 10px;
+        background: var(--mesh-color-surface-soft);
+        border: 1px solid var(--mesh-color-line);
+      }
+      .steps-grid {
+        margin-top: 2px;
+        padding-bottom: 26px;
+      }
+      .step-intro {
+        grid-row: span 2;
+        min-height: 244px;
+        background: linear-gradient(180deg, var(--mesh-color-surface-soft) 0%, var(--mesh-color-surface) 100%);
+      }
+      .step-title {
+        font-size: 18px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .step-desc,
+      .step-card-desc {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mesh-color-text-2);
+      }
+      .step-intro-visual {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 98px;
+        margin-top: 26px;
+      }
+      .step-intro-visual span {
+        flex: 1;
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(124, 143, 255, 0.08) 0%, rgba(124, 143, 255, 0.28) 100%);
+        border: 1px solid var(--mesh-color-line);
+      }
+      .step-intro-visual span:nth-child(1) { height: 54px; }
+      .step-intro-visual span:nth-child(2) { height: 80px; }
+      .step-intro-visual span:nth-child(3) { height: 66px; }
+      .step-card {
+        min-height: 116px;
+        background: var(--mesh-color-surface);
+      }
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 24px;
+        padding: 0 8px;
+        border-radius: 10px;
+        background: var(--mesh-color-surface-soft);
+        border: 1px solid var(--mesh-color-line);
+        color: var(--mesh-color-text);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .step-card-title {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .value-section {
+        border-top: 1px solid var(--mesh-color-line);
+        background: rgba(255, 255, 255, 0.38);
+      }
+      .value-grid {
+        width: min(100%, 393px);
+        margin: 0 auto;
+        padding: 18px 14px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .value-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-width: 0;
+      }
+      .value-icon {
+        width: 16px;
+        height: 16px;
+        color: var(--mesh-color-text-2);
+      }
+      .value-title {
+        font-size: 11px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .value-text {
+        font-size: 10px;
+        line-height: 1.45;
+        color: var(--mesh-color-text-3);
+      }
+      .site-footer {
+        background: #eef1f6;
+        border-top: 1px solid var(--mesh-color-line);
+      }
+      .footer-shell {
+        width: min(100%, 393px);
+        margin: 0 auto;
+        padding: 18px 14px 22px;
+      }
+      .footer-summary {
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.6;
+        color: var(--mesh-color-text-2);
+      }
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .footer-col h3 {
+        font-size: 11px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--mesh-color-text);
+      }
+      .footer-col a,
+      .footer-col p {
+        display: block;
+        margin-top: 8px;
+        font-size: 10px;
+        line-height: 1.5;
+        color: var(--mesh-color-text-2);
+      }
+      .footer-contact p:last-child {
+        line-height: 1.6;
+      }
+      .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(141, 147, 163, 0.22);
+      }
+      .qr-group {
+        display: flex;
+        gap: 12px;
+      }
+      .qr-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .qr-code {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        border: 1px solid var(--mesh-color-line);
+        background: var(--mesh-color-surface);
+        overflow: hidden;
+      }
+      .qr-code svg {
+        width: 100%;
+        height: 100%;
+      }
+      .qr-item span {
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--mesh-color-text-2);
+      }
+      .record-block p {
+        font-size: 9px;
+        line-height: 1.6;
+        color: var(--mesh-color-text-3);
+      }
+      a {
+        text-decoration: none;
+      }
+      .surface-card,
+      .nav-chip,
+      .top-cta,
+      .footer-col a {
+        transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease, opacity 180ms ease;
+      }
+      .surface-card:hover,
+      .surface-card:focus-within {
+        transform: translateY(-1px);
+        border-color: var(--mesh-color-line-strong);
+      }
+      .nav-chip:hover,
+      .nav-chip:focus-visible,
+      .footer-col a:hover,
+      .footer-col a:focus-visible {
+        color: var(--mesh-color-primary-strong);
+      }
+      .top-cta:hover,
+      .top-cta:focus-visible {
+        transform: translateY(-1px);
+        opacity: 0.92;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .surface-card,
+        .nav-chip,
+        .top-cta,
+        .footer-col a {
+          transition-duration: 0.01ms;
+        }
+      }
+      @media (min-width: 768px) {
+        .page-shell,
+        .value-grid,
+        .footer-shell {
+          width: min(100%, 1040px);
+        }
+        .page-shell {
+          padding: 22px 24px 0;
+        }
+        .top-nav {
+          grid-template-columns: minmax(0, 1fr) auto auto;
+          padding: 14px 16px;
+        }
+        .hero-section {
+          padding: 60px 64px 36px;
+        }
+        .hero-title {
+          font-size: 44px;
+        }
+        .hero-subtitle {
+          font-size: 20px;
+        }
+        .matrix-grid,
+        .product-grid {
+          gap: 18px;
+        }
+        .matrix-card-large {
+          min-height: 360px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .steps-grid {
+          gap: 18px;
+        }
+        .value-grid {
+          padding: 20px 24px;
+        }
+        .footer-links {
+          gap: 18px;
+        }
+      }
+    </style>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
